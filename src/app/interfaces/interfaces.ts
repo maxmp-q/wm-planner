@@ -29,4 +29,8 @@ export interface AuthResponseDto{
   token: string;
 }
 
+export interface InfoMessageDto{
+  message: string;
+}
+
 

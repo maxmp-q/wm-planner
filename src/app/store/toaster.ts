@@ -2,10 +2,12 @@ import {patchState, signalStore, withMethods, withState} from '@ngrx/signals';
 
 interface ToasterState{
   message: string | undefined;
+  hideTimeout: ReturnType<typeof setTimeout> | undefined;
 }
 
 const initialState: ToasterState = {
-  message: undefined
+  message: undefined,
+  hideTimeout: undefined
 }
 
 export const ToasterState = signalStore(
@@ -15,9 +17,16 @@ export const ToasterState = signalStore(
   ),
   withMethods( state => ({
     show(msg: string, duration: number = 3000) {
-      patchState(state, {message: undefined}); // To clear of toaster
-      patchState(state, {message: msg});
-      setTimeout(()=> patchState(state, {message: undefined}), duration);
+      patchState(state, { message: msg });
+
+      const timeout = setTimeout(() => {
+        patchState(state, { message: undefined });
+        }, duration);
+
+      patchState(state, { hideTimeout: timeout });
+    },
+    showNoTimeout(msg: string){
+      patchState(state, { message: msg });
     }
   }))
 )

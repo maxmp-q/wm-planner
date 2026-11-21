@@ -23,6 +23,8 @@ export class App {
   login = computed(() => this.state.loggedIn());
 
   constructor() {
+    this.state.startServer();
+
     effect(() => {
       const login = this.login();
       if(login){
