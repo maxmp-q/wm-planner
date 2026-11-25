@@ -18,7 +18,11 @@
   @if(loading()){
     <app-spinner />
   } @else {
-    <button (click)="loginButton()" class="login-button">Login</button>
+    <button
+      (click)="loginButton()"
+      class="login-button"
+      [disabled]="!state.loginReady()"
+    >Login</button>
   }
 </section>
 

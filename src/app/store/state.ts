@@ -9,11 +9,13 @@ import {ToasterState} from './toaster';
 interface State{
   heading: string;
   loggedIn: boolean;
+  loginReady: boolean;
 }
 
 const initialState: State = {
   heading: '',
-  loggedIn: false
+  loggedIn: false,
+  loginReady: false
 }
 
 export const AppState = signalStore(
@@ -52,6 +54,7 @@ export const AppState = signalStore(
           if (intervalId) clearInterval(intervalId);
 
           toaster.show(start.message, 3000);
+          patchState(state, {loginReady: true});
         } catch (error) {
           clearTimeout(timeout);
           if (intervalId) clearInterval(intervalId);

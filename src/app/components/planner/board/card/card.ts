@@ -22,7 +22,7 @@ export class Card {
   state = inject(CardState);
   toaster = inject(ToasterState);
 
-  card = input<CardDto>();
+  card = input.required<CardDto>();
   timeslots = computed(() => this.card()?.timeSlots);
 
   editMode = signal<boolean>(false);

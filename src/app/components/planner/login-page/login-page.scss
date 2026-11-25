@@ -45,6 +45,11 @@
   transition: all 0.2s ease;
 }
 
+.login-button:disabled{
+  background-color: var(--color-secondary);
+  cursor: not-allowed;
+}
+
 /* Klick-Effekt */
 .login-button:active {
   transform: scale(0.97);

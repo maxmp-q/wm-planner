@@ -31,6 +31,8 @@ export class LoginPage {
     const username = this.username();
     const password = this.password();
 
+    if(!this.state.loginReady()) return;
+
     this.loading.set(true);
 
     try {
