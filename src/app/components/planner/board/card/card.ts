@@ -31,16 +31,9 @@ export class Card {
   time = signal<string>('');
   newCardName = signal<string>('');
 
-  sortedTimeslots = computed(() => {
-    const timeslots = this.timeslots();
-    if(timeslots){
-      return timeslots
-        .slice()
-        .sort((a, b) => a.id - b.id);
-    } else {
-      return [];
-    }
-  });
+  sortedTimeslots = computed(() =>
+    [...(this.timeslots() ?? [])].sort((a, b) => a.time.localeCompare(b.time))
+  );
 
   openMenu(){
     const card = this.card();
@@ -75,9 +68,7 @@ export class Card {
     const time = this.time();
 
     if(time && card){
-      const timeslotID = this.sortedTimeslots().length > 0
-        ? this.sortedTimeslots()[this.sortedTimeslots().length-1].id + 1
-        : 1;
+      const timeslotID = Math.max(0, ...this.timeslots().map(t => t.id)) + 1;
 
       const timeslot: TimeSlotDto = {
         time: time,

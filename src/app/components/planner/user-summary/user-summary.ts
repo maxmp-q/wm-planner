@@ -49,9 +49,7 @@ export class UserSummary {
       })
     }
 
-    userExercises.sort((a,b) => a.timeslot.id - b.timeslot.id);
-
-    return userExercises;
+    return [...(userExercises ?? [])].sort((a, b) => a.timeslot.time.localeCompare(b.timeslot.time));
   })
 
   openDropdown(){

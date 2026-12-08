@@ -21,24 +21,19 @@ export class Board {
   toaster = inject(ToasterState);
 
   cards = computed(() => this.state.cards());
-  sortedCards = computed(() => {
-    if(this.cards()){
-      return this.cards()
-        .slice()
-        .sort((a, b) => a.id - b.id);
-    } else {
-      return []
-    }
-  });
+  sortedCards = computed(() =>
+    [...(this.cards() ?? [])].sort((a, b) => a.id - b.id)
+  );
 
   showAdd = signal<boolean>(false);
   cardTitle = signal<string>('');
 
   submitForm(){
     const title = this.cardTitle();
+    const cards = this.cards();
 
     if(title){
-      const cardID = this.sortedCards().length > 0 ? this.sortedCards()[this.sortedCards().length-1].id + 1 : 1;
+      const cardID = Math.max(0, ...cards.map(t => t.id)) + 1;
       const card: CardDto = {
         title: title,
         id: cardID,
@@ -47,12 +42,12 @@ export class Board {
 
       try{
         this.state.addCard(card);
-        this.toaster.show(`Card ${card.title} wurde erfolgreich hinzugefügt.`);
+        this.toaster.show(`Karte ${card.title} wurde erfolgreich hinzugefügt.`);
       } catch {
-        this.toaster.show(`Fehler beim Hinzufügen der Card ${card.title}.`);
+        this.toaster.show(`Fehler beim Hinzufügen der Karte ${card.title}.`);
       }
     } else {
-      this.toaster.show(`Fehler beim Hinzufügen der Card`);
+      this.toaster.show(`Fehler beim Hinzufügen der Karte`);
     }
     this.showAdd.set(!this.showAdd());
   }

@@ -2,9 +2,9 @@
   <div class="time-slot-title">
     @if(editMode()){
       <input class="rename-input" type="text" [(ngModel)]="newTimeslotTime">
-      <button class="menu-button" (click)="deleteTimeslot()">
-        <app-icon which="delete"/>
-      </button>
+<!--      <button class="menu-button" (click)="deleteTimeslot()">-->
+<!--        <app-icon which="delete"/>-->
+<!--      </button>-->
     } @else {
       <span class="time-slot-time">{{ timeSlot()?.time }}</span>
     }
